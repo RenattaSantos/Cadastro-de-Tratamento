@@ -1,0 +1,58 @@
+############################
+# IDEs
+############################
+.vscode/
+.idea/
+*.iml
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+############################
+# Sistemas Operacionais
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Build / compilação
+############################
+target/
+build/
+dist/
+out/
+
+############################
+# Node / Front
+############################
+node_modules/
+
+############################
+# Arquivos de ambiente (DADOS SENSÍVEIS)
+############################
+.env
+.env.local
+.env.*.local
+application.properties
+application.yml
+
+############################
+# Logs
+############################
+*.log
+
+############################
+# Banco de dados locais
+############################
+*.db
+*.sqlite
+*.sql

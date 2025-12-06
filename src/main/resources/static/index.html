@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Fasicomércio — Prontuário</title>
+
+    <link rel="icon" href="data:," />
+
+    <!-- Fonte Montserrat -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+            rel="stylesheet"
+    >
+
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="./styles.css?v=40"/>
+</head>
+<body>
+<header class="topbar" role="banner">
+    <div class="brand"><span>Fasi</span>comércio • Prontuário</div>
+    <div class="avatar" aria-label="Perfil do usuário" title="Perfil"></div>
+</header>
+
+<div class="layout">
+    <nav class="sidebar" aria-label="Menu principal">
+        <button class="nav-item" aria-current="page">Prontuário</button>
+        <button class="nav-item outline" id="btnSair" type="button">Sair</button>
+    </nav>
+
+    <main class="content" id="app" tabindex="-1">
+        <section>
+            <h1 class="title">Cadastrar Prontuário</h1>
+            <p class="subtitle">
+                Preencha os dados do atendimento.
+            </p>
+
+            <form id="prontuarioForm" class="card form" novalidate>
+                <h2 class="card__title">Dados do atendimento</h2>
+
+                <!-- hidden com o profissional fixo (ID 95) -->
+                <input type="hidden" id="profId" />
+
+                <div class="grid">
+                    <!-- PACIENTE -->
+                    <div class="field">
+                        <label for="pacienteInput">Paciente</label>
+                        <div class="combo" data-entity="pacientes">
+                            <input
+                                    id="pacienteInput"
+                                    class="combo__input"
+                                    type="text"
+                                    placeholder="Digite o nome do paciente"
+                                    autocomplete="off"
+                                    aria-autocomplete="list"
+                                    aria-expanded="false"
+                                    aria-controls="pacienteListbox"
+                                    role="combobox"
+                                    required
+                            />
+                            <input type="hidden" id="pacienteId" />
+                            <ul
+                                    id="pacienteListbox"
+                                    class="combo__list"
+                                    role="listbox"
+                            ></ul>
+                        </div>
+                    </div>
+
+                    <!-- PROFISSIONAL FIXO (somente display) -->
+                    <div class="field">
+                        <label>Profissional</label>
+                        <input
+                                type="text"
+                                value="Renatta Santos"
+                                disabled
+                        />
+                    </div>
+
+                    <!-- DATA -->
+                    <div class="field">
+                        <label for="dataInput">Data do Procedimento</label>
+                        <input id="dataInput" type="date" required />
+                    </div>
+
+                    <!-- AUTORIZAÇÃO PACIENTE -->
+                    <div class="field field--full">
+                        <label for="autopacCheckbox">Autorização do paciente</label>
+                        <div>
+                            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                                <input
+                                        type="checkbox"
+                                        id="autopacCheckbox"
+                                />
+                                <span>Paciente autoriza visualização deste prontuário por outros profissionais.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- DESCRIÇÃO -->
+                    <div class="field field--full">
+                        <label for="descInput">Descrição</label>
+                        <textarea
+                                id="descInput"
+                                rows="4"
+                                placeholder="Descreva o procedimento..."
+                                required
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="actions form-actions">
+                    <button type="submit" class="btn primary">Salvar</button>
+                    <button type="reset" class="btn" id="btnCancelarEdicao">Limpar</button>
+                </div>
+
+                <output
+                        id="formStatus"
+                        class="status feedback"
+                        role="status"
+                        aria-live="polite"
+                ></output>
+            </form>
+
+            <!-- LISTA DE TRATAMENTOS CADASTRADOS -->
+            <div class="card" style="margin-top:20px;">
+                <div class="list-head">
+                    <h2 class="card__title">Tratamentos cadastrados</h2>
+
+                    <div class="actions-inline">
+                        <!-- Filtro por paciente com autocomplete -->
+                        <div class="combo combo--small" data-entity="pacientes">
+                            <input
+                                    id="filtroPaciente"
+                                    class="combo__input input"
+                                    type="text"
+                                    placeholder="Filtrar por paciente..."
+                                    autocomplete="off"
+                                    aria-autocomplete="list"
+                                    aria-expanded="false"
+                                    aria-controls="filtroPacienteListbox"
+                                    role="combobox"
+                            />
+                            <input type="hidden" id="filtroPacienteId" />
+                            <ul
+                                    id="filtroPacienteListbox"
+                                    class="combo__list"
+                                    role="listbox"
+                            ></ul>
+                        </div>
+
+                        <!-- Filtro por autorização -->
+                        <select id="filtroAutorizacao" class="input">
+                            <option value="ALL">Todos</option>
+                            <option value="SIM">Autorizado</option>
+                            <option value="NAO">Não autorizado</option>
+                        </select>
+
+                        <!-- Filtro por status -->
+                        <select id="filtroStatus" class="input">
+                            <option value="ALL">Todos</option>
+                            <option value="PENDENTE">Pendente</option>
+                            <option value="REPROVADO">Reprovado</option>
+                        </select>
+
+                        <button id="btnAplicarFiltros" type="button" class="btn primary">
+                            Aplicar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table" aria-label="Lista de tratamentos">
+                        <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Autorização</th>
+                            <th>Status</th>
+                            <th>Supervisor</th>
+                            <th>Motivo reprovação</th>
+                            <th>Data decisão</th>
+                            <th>Ações</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tbodyProntuarios">
+                        <!-- preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <small>Prontuário</small>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<script type="module" src="script.js?v=40"></script>
+<script>
+    document.getElementById("btnSair")?.addEventListener("click", () => {
+      alert("Encerrando sessão (simulação).");
+    });
+</script>
+</body>
+</html>
